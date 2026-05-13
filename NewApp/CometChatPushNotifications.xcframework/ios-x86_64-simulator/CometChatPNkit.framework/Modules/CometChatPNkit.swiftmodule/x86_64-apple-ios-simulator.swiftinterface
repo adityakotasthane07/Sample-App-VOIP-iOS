@@ -1,0 +1,149 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target x86_64-apple-ios26.2-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name CometChatPNkit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import AVFAudio
+import AVFoundation
+import AudioToolbox
+import CallKit
+import CometChatCallsSDK
+import CometChatSDK
+import Foundation
+import PushKit
+import Swift
+import UIKit
+import UserNotifications
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension CometChatPNkit.CometChatPushNotifications : CometChatSDK.CometChatLoginDelegate {
+  @objc final public func onLoginSuccess(user: CometChatSDK.User)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func onLoginFailed(error: CometChatSDK.CometChatException?)
+  #endif
+  @objc final public func onLogoutSuccess()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func onLogoutFailed(error: CometChatSDK.CometChatException?)
+  #endif
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency public class CometChatIncomingCallView : UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency public var call: CometChatSDK.Call? {
+    get
+  }
+  @_Concurrency.MainActor @preconcurrency public var onAccept: ((CometChatSDK.Call) -> Swift.Void)?
+  @_Concurrency.MainActor @preconcurrency public var onReject: ((CometChatSDK.Call) -> Swift.Void)?
+  @_Concurrency.MainActor @preconcurrency public var style: CometChatPNkit.CometChatIncomingCallStyle {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  #endif
+  @objc deinit
+  @_Concurrency.MainActor @preconcurrency public func configure(with call: CometChatSDK.Call)
+  @_Concurrency.MainActor @preconcurrency public func stopRingtone()
+}
+public struct CometChatIncomingCallStyle {
+  public var backgroundColor: UIKit.UIColor
+  public var callerNameFont: UIKit.UIFont
+  public var callerNameColor: UIKit.UIColor
+  public var callTypeFont: UIKit.UIFont
+  public var callTypeColor: UIKit.UIColor
+  public var statusFont: UIKit.UIFont
+  public var statusColor: UIKit.UIColor
+  public var acceptButtonColor: UIKit.UIColor
+  public var rejectButtonColor: UIKit.UIColor
+  public var acceptButtonIcon: UIKit.UIImage?
+  public var rejectButtonIcon: UIKit.UIImage?
+  public var avatarBorderWidth: CoreFoundation.CGFloat
+  public var avatarBorderColor: UIKit.UIColor
+  public var avatarPlaceholderColor: UIKit.UIColor
+  public var enableRingtone: Swift.Bool
+  public var customRingtoneName: Swift.String?
+  public init()
+}
+extension CometChatPNkit.CometChatPushNotifications : PushKit.PKPushRegistryDelegate {
+  final public func registerForVoIPPushes()
+  @objc final public func pushRegistry(_ registry: PushKit.PKPushRegistry, didUpdate pushCredentials: PushKit.PKPushCredentials, for type: PushKit.PKPushType)
+  @objc final public func pushRegistry(_ registry: PushKit.PKPushRegistry, didInvalidatePushTokenFor type: PushKit.PKPushType)
+  @objc final public func pushRegistry(_ registry: PushKit.PKPushRegistry, didReceiveIncomingPushWith payload: PushKit.PKPushPayload, for type: PushKit.PKPushType, completion: @escaping () -> Swift.Void)
+}
+extension CometChatPNkit.CometChatPushNotifications {
+  final public func endCallKitSession()
+  @available(*, deprecated, message: "Use endCallKitSession() instead")
+  final public func clearActiveCall()
+  final public func endActiveCall()
+}
+extension CometChatPNkit.CometChatPushNotifications {
+  final public func handleIncomingVoIPPush(payload: [Swift.AnyHashable : Any])
+}
+extension CometChatPNkit.CometChatPushNotifications : CallKit.CXProviderDelegate {
+  @objc final public func providerDidReset(_ provider: CallKit.CXProvider)
+  @objc final public func provider(_ provider: CallKit.CXProvider, perform action: CallKit.CXAnswerCallAction)
+  @objc final public func provider(_ provider: CallKit.CXProvider, perform action: CallKit.CXEndCallAction)
+  @objc final public func provider(_ provider: CallKit.CXProvider, perform action: CallKit.CXSetMutedCallAction)
+}
+extension CometChatPNkit.CometChatPushNotifications : CometChatSDK.CometChatCallDelegate {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func onIncomingCallReceived(incomingCall: CometChatSDK.Call?, error: CometChatSDK.CometChatException?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func onOutgoingCallAccepted(acceptedCall: CometChatSDK.Call?, error: CometChatSDK.CometChatException?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func onOutgoingCallRejected(rejectedCall: CometChatSDK.Call?, error: CometChatSDK.CometChatException?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func onIncomingCallCancelled(canceledCall: CometChatSDK.Call?, error: CometChatSDK.CometChatException?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public func onCallEndedMessageReceived(endedCall: CometChatSDK.Call?, error: CometChatSDK.CometChatException?)
+  #endif
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers final public class CometChatPushNotifications : ObjectiveC.NSObject {
+  public static let shared: CometChatPNkit.CometChatPushNotifications
+  weak final public var delegate: (any CometChatPNkit.CometChatPushNotificationsDelegate)?
+  final public func initialize(config: CometChatPNkit.CometChatPushNotificationsConfig)
+  final public func registerDeviceToken(_ deviceToken: Foundation.Data)
+  final public func setActiveConversation(userId: Swift.String)
+  final public func setActiveConversation(groupId: Swift.String)
+  final public func clearActiveConversation()
+  final public func clearBadgeCount()
+  final public func handleBackgroundNotification(userInfo: [Swift.AnyHashable : Any])
+  final public func handleWillPresentNotification(_ notification: UserNotifications.UNNotification, completionHandler: @escaping (UserNotifications.UNNotificationPresentationOptions) -> Swift.Void)
+  public static func parseNotificationInfo(from userInfo: [Swift.AnyHashable : Any]) -> CometChatPNkit.CometChatNotificationInfo
+  @objc deinit
+}
+public struct CometChatNotificationInfo {
+  public let type: Swift.String?
+  public let receiverType: Swift.String?
+  public let senderUid: Swift.String?
+  public let senderName: Swift.String?
+  public let senderAvatar: Swift.String?
+  public let receiverId: Swift.String?
+  public let receiverName: Swift.String?
+  public let body: Swift.String?
+  public let rawPayload: [Swift.AnyHashable : Any]
+}
+public struct CometChatPushNotificationsConfig {
+  public let providerId: Swift.String
+  public let callkitIconName: Swift.String?
+  public let callkitRingtoneName: Swift.String?
+  public let enableBadgeCount: Swift.Bool
+  public let notificationContentModifier: ((UserNotifications.UNMutableNotificationContent, CometChatPNkit.CometChatNotificationInfo) -> UserNotifications.UNMutableNotificationContent)?
+  public let useForegroundCallUI: Swift.Bool
+  public let incomingCallStyle: CometChatPNkit.CometChatIncomingCallStyle?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(providerId: Swift.String, callkitIconName: Swift.String? = nil, callkitRingtoneName: Swift.String? = nil, enableBadgeCount: Swift.Bool = true, useForegroundCallUI: Swift.Bool = true, incomingCallStyle: CometChatPNkit.CometChatIncomingCallStyle? = nil, notificationContentModifier: ((UserNotifications.UNMutableNotificationContent, CometChatPNkit.CometChatNotificationInfo) -> UserNotifications.UNMutableNotificationContent)? = nil)
+  #endif
+}
+public protocol CometChatPushNotificationsDelegate : AnyObject {
+  func navigateToChat(for user: CometChatSDK.User)
+  func navigateToChat(for group: CometChatSDK.Group)
+  func navigateToDefaultScreen()
+  func presentCallScreen(for call: CometChatSDK.Call, sessionId: Swift.String)
+}
+extension CometChatPNkit.CometChatPushNotifications {
+  final public func handleNotificationResponse(_ response: UserNotifications.UNNotificationResponse, completionHandler: @escaping () -> Swift.Void)
+}

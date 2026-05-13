@@ -1,0 +1,20 @@
+PODS:
+  - CometChatCallsSDK (5.0.0):
+    - CometChatWebRTC (~> 124.0.4)
+  - CometChatWebRTC (124.0.4)
+
+DEPENDENCIES:
+  - CometChatCallsSDK (~> 5.0.0)
+
+SPEC REPOS:
+  trunk:
+    - CometChatCallsSDK
+    - CometChatWebRTC
+
+SPEC CHECKSUMS:
+  CometChatCallsSDK: 282120f892d0713fcd61e87270ce7a1ddf60563f
+  CometChatWebRTC: 45d400d7f0135ab3923d6b4291715b61582e8c46
+
+PODFILE CHECKSUM: 47cfd9ce72baddd13a684aec882c17bbb9b397b2
+
+COCOAPODS: 1.16.2
